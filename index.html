@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Join Nitin Muraka — free stock market education community on Telegram.">
+<title>NITIN MURAKA | Official Community</title>
+
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #f3ecff;
+  background: #0A0512;
+  position: relative;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background: #9B30FF;
+  border-radius: 50%;
+  filter: blur(150px);
+  top: -5%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.28;
+  z-index: 0;
+}
+
+.wrapper { width: 100%; max-width: 420px; position: relative; z-index: 1; }
+
+.card {
+  background: #15092A;
+  border: 1px solid rgba(155, 48, 255, 0.28);
+  border-radius: 20px;
+  padding: 24px 20px 24px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+}
+
+/* Neon-ring avatar */
+.avatar-ring {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 14px;
+}
+.avatar-ring::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #9B30FF, #FF2D9E, #9B30FF);
+  animation: spin 5s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.avatar-ring img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #15092A;
+  background: #2a1145;
+  display: block;
+}
+
+.urgency {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 45, 158, 0.12);
+  border: 1px solid rgba(255, 45, 158, 0.35);
+  color: #ff6cc4;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 50px;
+  margin-bottom: 12px;
+}
+.urgency i { font-size: 9px; animation: blink 1.4s ease-in-out infinite; }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+h1 {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+  color: #ffffff;
+  margin-bottom: 4px;
+  text-shadow: 0 0 24px rgba(155, 48, 255, 0.5);
+}
+.subtitle {
+  font-size: 12.5px;
+  color: #c3aee0;
+  margin-bottom: 18px;
+}
+
+/* Diagonal stat strip */
+.stat-strip {
+  display: flex;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid rgba(155, 48, 255, 0.2);
+}
+.stat-strip .s {
+  flex: 1;
+  padding: 12px 4px;
+  text-align: center;
+  background: rgba(155, 48, 255, 0.06);
+  border-right: 1px solid rgba(155, 48, 255, 0.15);
+}
+.stat-strip .s:last-child { border-right: none; }
+.stat-strip .s strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #9B30FF, #FF2D9E);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.stat-strip .s span {
+  font-size: 9.5px;
+  color: #9a86bd;
+}
+
+/* Neon checklist */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  text-align: left;
+  margin-bottom: 18px;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  color: #e5dcf7;
+}
+.check-item i { color: #FF2D9E; font-size: 12px; flex-shrink: 0; }
+
+/* Neon glowing CTA */
+.cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #9B30FF 0%, #FF2D9E 100%);
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  box-shadow: 0 0 0 5px rgba(155, 48, 255, 0.18), 0 18px 40px rgba(155, 48, 255, 0.5);
+  animation: pulse-glow 1.8s ease-in-out infinite;
+  transition: transform 0.15s ease;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.cta-btn:active { transform: scale(0.96); }
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 5px rgba(155, 48, 255, 0.18), 0 18px 40px rgba(155, 48, 255, 0.5); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 45, 158, 0.25), 0 18px 46px rgba(255, 45, 158, 0.65); }
+}
+
+.timer-text {
+  font-size: 12px;
+  color: #7a679c;
+  margin-bottom: 4px;
+}
+.timer-text span { color: #FF2D9E; font-weight: 800; }
+
+.trust-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: #8a76ab;
+  margin-top: 14px;
+}
+.trust-row i { color: #ffc107; font-size: 10px; }
+
+.disclaimer {
+  margin-top: 16px;
+  font-size: 10px;
+  line-height: 1.6;
+  color: #4a3d63;
+  text-align: center;
+  padding: 0 8px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3500861130213477');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3500861130213477&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<div class="wrapper">
+  <div class="card">
+
+    <div class="avatar-ring">
+      <img src="ca.jpg" alt="Profile Image" width="92" height="92" decoding="async" fetchpriority="high">
+    </div>
+
+    <div class="urgency"><i class="fas fa-circle"></i> Limited Spots Open Today</div>
+
+    <h1>NITIN MURAKA</h1>
+    <p class="subtitle">Stock Market &amp; Financial Educator</p>
+
+    <div class="stat-strip">
+      <div class="s"><strong>100%</strong><span>Beginner</span></div>
+      <div class="s"><strong>Daily</strong><span>Updates</span></div>
+      <div class="s"><strong>Free</strong><span>Access</span></div>
+    </div>
+
+    <div class="checklist">
+      <div class="check-item"><i class="fas fa-circle-check"></i> Daily market updates &amp; trading insights</div>
+      <div class="check-item"><i class="fas fa-circle-check"></i> Free educational content, no hidden fees</div>
+      <div class="check-item"><i class="fas fa-circle-check"></i> Easy explanations built for beginners</div>
+      <div class="check-item"><i class="fas fa-circle-check"></i> Full, active community support</div>
+    </div>
+
+    <a class="cta-btn" id="telegramBtn" href="https://t.me/+rLnaq-hD4H85NGU9" rel="noopener noreferrer">
+      <i class="fab fa-telegram-plane"></i> JOIN NOW — IT'S FREE
+    </a>
+    <div class="timer-text">
+      ⏳ Auto-redirecting in <span id="count">8</span>s...
+    </div>
+
+    <div class="trust-row">
+      <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+      &nbsp;Trusted by thousands across India
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> This platform is for educational and informational purposes only. We do not provide any financial advice. Please do your own research before making any investment decisions.
+  </div>
+</div>
+
+<script>
+(function() {
+  const telegramLink = "https://t.me/+rLnaq-hD4H85NGU9";
+  let time = 8;
+  const counter = document.getElementById("count");
+  const telegramBtn = document.getElementById("telegramBtn");
+
+  telegramBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    if (window.fbq) {
+      fbq('track', 'Lead', { content_name: 'Telegram Community', button_click: true }, { eventID: 'telegram_lead_' + Date.now() });
+    }
+    setTimeout(() => {
+      window.location.href = telegramLink;
+    }, 200);
+  });
+
+  const countdown = setInterval(() => {
+    time--;
+    counter.textContent = time;
+    if (time <= 0) {
+      clearInterval(countdown);
+      window.location.href = telegramLink;
+    }
+  }, 1000);
+})();
+</script>
+
+</body>
+</html>
